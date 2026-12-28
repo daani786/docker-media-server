@@ -52,6 +52,14 @@ services:
       - ${COMMON_CONFIG_PATH}/jellyfin/config:/config
       - ${COMMON_CONFIG_PATH}/jellyfin/cache:/cache
       - ${ALL_MEDIA_PATH}:/media
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    group_add:
+      - ${RENDER_GID:-109}
+    environment:
+      - TZ=${TZ}
+    tmpfs:
+      - /config/transcodes:size=1G
     # networks:
     #   media-apps:
     #     ipv4_address: 192.168.100.5
@@ -233,6 +241,24 @@ services:
     networks:
       media-apps:
         ipv4_address: 192.168.100.14
+
+### glances ###
+  glances:
+    image: nicolargo/glances:ubuntu-latest-full
+    container_name: glances
+    pid: host
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /etc/os-release:/etc/os-release:ro
+    environment:
+      - GLANCES_OPT=-w
+      - TZ=${TZ}
+    ports:
+      - 61208:61208
+    networks:
+      media-apps:
+        ipv4_address: 192.168.100.15
 
 networks:
   media-apps:

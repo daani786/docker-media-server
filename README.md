@@ -366,3 +366,15 @@ select column count say 10
 select public optional
 and click create
 
+
+
+
+
+##################################
+pull new docker
+docker compose stop flaresolverr
+docker compose pull flaresolverr
+docker compose up -d flaresolverr
+
+force recreate
+docker compose up -d --force-recreate jellyfin
